@@ -671,6 +671,66 @@ h1{
 }
 
 /* ============================================================
+   ENCABEZADO 2 (.pf-encabezado2) · un segundo header, más pequeño y centrado, para
+   separar grupos de contenido (p. ej. los tipos de proyecto en proyectos.html):
+       <h2 class="pf-encabezado2">Videojuegos</h2>
+   Es el mismo sistema que el cartel de cabecera: Js/script.js lo convierte en un
+   tablón claro (.pf-cartel-tablon) con la placa oscura (.pf-placa) encima, cada uno
+   con su variante al azar. Para distinguirlo del cartel principal, su PLACA va más
+   desaturada y algo más clara (--encabezado2-filtro); el tablón de fondo, igual que el resto.
+   Admite data-palos y data-palos-hasta igual que cualquier tablón.
+   ============================================================ */
+.pf-encabezado2{
+    --encabezado2-texto: clamp(1.1rem, 3.5vw, 1.75rem);   /* ← tamaño del texto (el alto del tablón sale de aquí) */
+    /* ← color de la PLACA: lleva su color medio (rgb 92 63 41) a #8C6244. Calculado para ese
+         color: si cambias el objetivo, hay que recalcular los tres valores (van en este orden) */
+    --encabezado2-filtro: saturate(0.9) brightness(1.55) hue-rotate(-1deg);
+    color: black;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin: 0 auto;                       /* centrado (en .pf-proyectos la separación ya la da su gap) */
+    font-size: var(--encabezado2-texto);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;                  /* la placa tiene alto fijo: el texto en una línea */
+    position: relative;
+    z-index: 1;                           /* por delante de los palos */
+}
+.pf-cartel-tablon.pf-encabezado2{
+    --cartel-alto: calc(var(--encabezado2-texto) * 2.6 / var(--cartel-placa-proporcion));   /* ← la placa mide 2.6 veces el texto */
+}
+/* Solo la MADERA de la placa cambia de color (el tablón de fondo y el texto, como el resto):
+   la imagen de la placa pasa a una capa (::before) por detrás del texto y el filtro va en esa capa */
+.pf-encabezado2 > .pf-placa{
+    position: relative;
+    isolation: isolate;
+    border-image: none;
+}
+.pf-encabezado2 > .pf-placa::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border: 0 solid transparent;
+    border-image-source: var(--_img);
+    border-image-slice: 1 var(--_der) 1 var(--_izq) fill;
+    border-image-width: var(--_k) calc(var(--_der) * var(--_k)) var(--_k) calc(var(--_izq) * var(--_k));
+    border-image-repeat: round stretch;
+    filter: var(--encabezado2-filtro);
+}
+/* Sin arte de tablones: una tira oscura sencilla (con el mismo cambio de color) */
+.pf-encabezado2:not(.pf-cartel-tablon){
+    filter: var(--encabezado2-filtro);
+    padding: 0.5em 1.25em;
+    color: var(--cartel-color-texto);
+    background: var(--cartel-respaldo);
+    border-radius: 0.3em;
+}
+
+/* ============================================================
    PALOS (.pf-palo) · sujetan los tablones y los clavan en el suelo
    Uso (en el HTML, en el cartel o tablón que sujetan):
        data-palos="0.1 0.9"          → un palo a esa fracción del ANCHO del elemento

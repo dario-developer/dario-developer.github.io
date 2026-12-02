@@ -54,6 +54,7 @@ var PF_TRADUCCIONES = {
         ", playing games like Disco Elysium, Celeste or The Binding Of Isaac, or taking part in Dungeons & Dragons sessions. I've been making video games since I was 14 (professionally since I was 20) and I have no intention of stopping any time soon.",
 
     /* --- Proyectos --- */
+    "Videojuegos": "Video games",
     "Proyecto 3": "Project 3",
     "Proyecto 4": "Project 4",
     "Imagen de Flipper on recoil": "Flipper on recoil image",

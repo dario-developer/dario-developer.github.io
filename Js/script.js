@@ -110,7 +110,8 @@ function pfCartelIniciar(raiz) {
     var tablones = pfVariantes(raizCss, "--cartel-tablon-", 9);
     var placas = pfVariantes(raizCss, "--cartel-placa-", 9);
 
-    (raiz || document).querySelectorAll(".pf-cartel").forEach(function (cartel) {
+    // (.pf-encabezado2 = encabezado 2: mismo tablón + placa, con otro color desde el css)
+    (raiz || document).querySelectorAll(".pf-cartel, .pf-encabezado2").forEach(function (cartel) {
         if (cartel.closest(".timeline-cabecera") || cartel.classList.contains("pf-cartel-tablon")) return;
         cartel.classList.add("pf-cartel-tablon");
         cartel.dataset.v = pfAzar("cartel-tablon", tablones);
